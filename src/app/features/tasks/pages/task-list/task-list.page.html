@@ -1,0 +1,51 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Task Tracker</ion-title>
+    <ion-buttons slot="start">
+      @if (user()) {
+      <ion-badge color="primary">
+        {{ user()?.name }}
+      </ion-badge>
+      }
+    </ion-buttons>
+    <ion-buttons slot="end">
+      <ion-button [routerLink]="['/tasks/new']">Add</ion-button>
+      <ion-button (click)="logout()">Logout</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+  <ion-list>
+    @for (task of tasks(); track task.id) {
+
+    <ion-item>
+      <ion-label>
+        <h2>{{ task.title }}</h2>
+        @if (task.description) {
+        <p>{{ task.description }}</p>
+        }
+      </ion-label>
+
+      <ion-checkbox slot="start" [checked]="task.completed" (ionChange)="toggleComplete(task.id)"></ion-checkbox>
+
+      <ion-button slot="end" fill="clear" color="danger" (click)="deleteTask(task.id)">
+        Delete
+      </ion-button>
+      <ion-button slot="end" fill="clear" [routerLink]="['/tasks', task.id]">
+        Edit
+      </ion-button>
+    </ion-item>
+    } @empty {
+    <ion-item>`
+      <ion-label class="ion-text-center">
+        <h2>No tasks yet</h2>
+        <p>Tap “Add” to create your first task.</p>
+      </ion-label>
+    </ion-item>
+    }
+  </ion-list>
+</ion-content>
