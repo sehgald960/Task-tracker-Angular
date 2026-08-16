@@ -1,4 +1,4 @@
-import { Injectable, signal } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { StorageService } from './storage.service';
 
@@ -15,10 +15,9 @@ export class AuthService {
     private userSignal = signal<User | null>(null);
     readonly user = this.userSignal.asReadonly();
     readonly isAuthenticated = this.userSignal.asReadonly();
-
+    private router = inject(Router);
+    private storage = inject(StorageService);
     constructor(
-        private router: Router,
-        private storage: StorageService
     ) {
         const stored = this.storage.getAuth();
         if (stored) {
